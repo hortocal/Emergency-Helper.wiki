@@ -28,6 +28,10 @@ Finally, the Nearest Landmarks Screen utilizes the Apple Watch's GPS and Apple's
 
 # Getting Started
 
+<img width="642" alt="Screenshot 2023-04-20 at 11 44 59 PM" src="https://user-images.githubusercontent.com/77586586/233536039-c707dbf2-69ea-493c-beeb-f86c2c8544c4.png">
+
+
+
 # Coding Instructions
 
 # Discussion & Conclusion
