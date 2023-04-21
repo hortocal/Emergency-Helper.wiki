@@ -30,7 +30,11 @@ Finally, the Nearest Landmarks Screen utilizes the Apple Watch's GPS and Apple's
 
 <img width="642" alt="Screenshot 2023-04-20 at 11 44 59 PM" src="https://user-images.githubusercontent.com/77586586/233536039-c707dbf2-69ea-493c-beeb-f86c2c8544c4.png">
 
-You will firstly need access to a Mac. Assuming that you do, you will need to make sure that you have installed Xcode. You can find the [latest version at Apple's website](https://developer.apple.com/xcode/), or by searching the Mac App Store for "Xcode".
+You will firstly need access to a Mac. Assuming that you do, you will need to make sure that you have installed Xcode. You can find the [latest version at Apple's website](https://developer.apple.com/xcode/), or by searching the Mac App Store for "Xcode". We built Emergency Helper using Xcode version 14.3, though updates to Xcode come with the newest versions of iOS, and so whatever is the newest version should work just fine.
+
+You will want to prepare ahead of time for this coding tutorial: if you do already not have Xcode installed on your Mac, plan for at least 3 hours before it will be done installing. It's a large download, but it also installs many command line tools and typically takes a very long time.
+
+Once you have Xcode installed, be sure to open it up and, on the screen that pops up for you, check the box for watchOS so you can develop for the Apple Watch.
 
 # Coding Instructions
 
