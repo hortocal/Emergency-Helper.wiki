@@ -58,7 +58,7 @@ import Contacts
 
 To start coding the Emergency Helper application, you will need to import the four packages above. These are directly included with Swift and Xcode, so you don't have to worry about downloading any additional packages -- just be sure to import them at the top of your ContentView.swift file.
 
-```
+```swift
 struct ContentView: View {
     var body: some View {
         NavigationView {
@@ -78,6 +78,8 @@ struct ContentView: View {
     }
 }
 ```
+
+
 
 # Discussion & Conclusion
 
