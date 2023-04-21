@@ -36,6 +36,16 @@ You will want to prepare ahead of time for this coding tutorial: if you do alrea
 
 Once you have Xcode installed, be sure to open it up and, on the screen that pops up for you, check the box for watchOS so you can develop for the Apple Watch.
 
+<img width="1512" alt="Screenshot 2023-04-21 at 1 18 01 PM" src="https://user-images.githubusercontent.com/77586586/233696838-633a7d35-4b8f-4b92-8060-fcce3c7fc908.png">
+
+You will then want to create a new project. Xcode will either prompt you to create a new project, or you can go to File>New>Project... and then you will be taken to the above screen. 
+
+<img width="1468" alt="Screenshot 2023-04-21 at 1 25 49 PM" src="https://user-images.githubusercontent.com/77586586/233698081-3b5e22ab-e3b1-4ab0-a3b7-494fe4e21e57.png">
+
+From there, you will be prompted to enter a Product Name and to choose some options. Emergency Helper runs as a Watch-only App, so select that option, click Next, and then Xcode will prompt you to choose the directory in which you want to store your project files. Once you click create, the project will be created, and you will be brought to Xcode's code-editing view, which looks like the screen below. 
+
+<img width="1860" alt="Screenshot 2023-04-21 at 1 27 37 PM" src="https://user-images.githubusercontent.com/77586586/233698415-7bd07ccd-c806-4375-969c-91329284c99a.png">
+
 # Coding Instructions
 
 ## Necessary Imports
