@@ -90,6 +90,8 @@ var body : some View
 ```
 variable. As you can see, the ContentView holds all of our Navigation Links, which comprise the main screen of the Emergency Helper application. A Navigation Link draws a button-like structure on the screen and takes a `destination` parameter (of type View), as well as an optional design for the Navigation Link as well. We will explain these things below.
 
+**All of the code in this coding tutorial is contained within the ContentView.swift file.**
+
 ## Navigation Cell Link View
 
 ```swift
@@ -153,114 +155,9 @@ The `@State` variable `region` allows us to originate the map at a particular re
 
 ## Emergency Contacts View
 
-```swift
-struct EmergencyContactsView: View {
-    
-    // thank you https://www.hackingwithswift.com/books/ios-swiftui/writing-data-to-the-documents-directory
-    func getDocumentsDirectory() -> URL {
-        do {
-            return try FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-        } catch {
-            print(error.localizedDescription)
-        }
-        return URL.init(string: "")!
-    }
-    
-    func getContacts() -> [CNContact] {
-        let contacts = CNContactStore()
-        var allContacts: [CNContact] = []
-        let keysToFetch = [CNContactGivenNameKey, CNContactFamilyNameKey, CNContactPhoneNumbersKey] as! [any CNKeyDescriptor]
-        do {
-            try allContacts = contacts.unifiedContacts(matching: NSPredicate(value: true), keysToFetch: keysToFetch)
-        } catch {
-            print("error")
-        }
-        return allContacts
-    }
-    
-    var allContacts : [CNContact] {
-        return getContacts()
-    }
-    
-    @State var showsSaveAlert = false
-    @State var showsCallAlert = false
-    @State var saveContactLabel:String = ""
-    @State var saveContactToWrite:String = ""
-    @State var callContactLabel:String = ""
-    @State var callContactNumber:String = ""
-    
-    var path : URL {
-        if !FileManager.default.fileExists(atPath: getDocumentsDirectory().appendingPathComponent("contacts").appendingPathExtension("txt").path) {
-            do {
-                try "empty".write(to: getDocumentsDirectory().appendingPathComponent("contacts").appendingPathExtension("txt"), atomically: true, encoding: .utf8)
-            } catch {
-                print(error.localizedDescription)
-            }
-        }
-        return getDocumentsDirectory().appendingPathComponent("contacts").appendingPathExtension("txt")
-    }
-    
-    var savedContacts : [String] {
-        var array : [String] = []
-        do {
-            try array = String(contentsOf: path).components(separatedBy: .newlines)
-            if array.count == 1 && array[0] == "empty" {
-                array = []
-            }
-        } catch {
-            print(error.localizedDescription)
-        }
-        return array
-    }
-    
-    var body: some View {
-        List {
-            Section("Saved Contacts") {
-                ForEach(savedContacts.indices, id: \.self) {
-                    if !(savedContacts[$0] == "empty" || savedContacts[$0] == ""){
-                        let callContactArray = savedContacts[$0].components(separatedBy: " ")
-                        Text(savedContacts[$0]).onTapGesture {
-                            self.showsCallAlert = true
-                            self.callContactLabel = callContactArray[0] + " " + callContactArray[1]
-                            self.callContactNumber = callContactArray[2]
-                        }
-                    }
-                }
-            }.alert("Call \(callContactLabel) at \(callContactNumber)? [Not production ready for purposes of demonstration.]", isPresented: $showsCallAlert) {
-                Button("Call!", role: .none) {
-                    print("Calling...")
-                }
-            }
-            
-            Section("Other Contacts") {
-                ForEach(allContacts.indices, id: \.self) {
-                    let int = $0
-                    Text("\(allContacts[$0].givenName) \(allContacts[$0].familyName)").onTapGesture {
-                        self.showsSaveAlert = true
-                        self.saveContactLabel = "\(allContacts[int].givenName) \(allContacts[int].familyName)"
-                        self.saveContactToWrite = "\(allContacts[int].givenName) \(allContacts[int].familyName) \(allContacts[int].phoneNumbers[0].value.stringValue)\n"
-                    }
-                }
-            }.alert("Add \(saveContactLabel) to Saved Contacts?", isPresented: $showsSaveAlert) {
-                Button("Save", role: .none) {
-                    do {
-                        var writeArray = savedContacts
-                        writeArray.append(saveContactToWrite)
-                        let writeData = writeArray.joined(separator: "\n")
-                        try writeData.write(toFile: path.path, atomically: true, encoding: .utf8)
-                    } catch {
-                        print(error.localizedDescription)
-                    }
-                }
-                
-            }
-        }
-        
-    }
-}
-```
+The Emergency Contacts View is the most complicated of all the Views in the Emergency Helper application, so we will cover it last. Keep in mind that all code snippets shown in this section will be written within a SwiftUI struct, so start by adding this to the ContentView.swift file:
 
-The Emergency Contacts View is the most complicated of all the Views in the Emergency Helper application, so we will cover it last.
+
 
 # Discussion & Conclusion
 
