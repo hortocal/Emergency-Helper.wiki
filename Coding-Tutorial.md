@@ -291,7 +291,9 @@ var body: some View {
     }
 ```
 
-Finally, we come to the meat of the EmregencyContactsView: the `body` variable. We make a `List` view, and within the list we make two `Section`s
+Finally, we come to the meat of the EmregencyContactsView: the `body` variable. We make a `List` view, and within the list we make two `Section`s, one for Saved Contacts and one for Other Contacts. We use the `ForEach`loop in the Saved Contacts section to iterate through the indices of the `savedContacts` array, and populate a new Text View for each one. Each also has an `onTapGesture` listener that allows the user to bring up the information of the tapped contact through SwiftUI's `.alert` system, found at the bottom of the `Section` code block. The alert has a message where we bring in the information from the tapped contact, and also allow the button to "call" the contact.
+
+The Other Contacts `Section` works largely in the same way -- we still use a `ForEach` loop, only this time we iterate through the `allContacts` array. The `onTapGesture` here saves all of the selected contact's information, which we then use in the `alert` at the bottom of the Other contacts `Section` to try writing to the `contacts.txt` file that we found earlier. This `alert` creates a copy of the savedContacts array (instance variables at the struct level are immutable) and then we append the new saved contact to it, and write the entire array back to the file so that we can use it to automatically redraw the Saved Contacts list, as well as reload saved contacts for later app launches. 
 
 # Discussion & Conclusion
 
