@@ -297,6 +297,10 @@ The Other Contacts `Section` works largely in the same way -- we still use a `Fo
 
 # Discussion & Conclusion
 
+The Emergency Helper application was a lot of fun to write through this semester, and gave us a great opportunity to learn more about some other Swift features. This project utilized WatchKit, MapKit, CoreLocation, Contacts, and SwiftUI to come up with a clever solution to problems that may face those who spend time outdoors -- and away from their phones.
+
+
+
 # Helpful References
 
 * Writing to file in Swift to save Contacts - [[1](https://developer.apple.com/forums/thread/88592), [2](https://stackoverflow.com/questions/24181699/how-to-check-if-a-file-exists-in-the-documents-directory-in-swift), [3](https://stackoverflow.com/questions/40138827/filemanager-says-file-doesnt-exist-when-it-does)] 
