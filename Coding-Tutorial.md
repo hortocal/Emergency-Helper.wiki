@@ -235,6 +235,7 @@ var allContacts : [CNContact] {
         return array
     }
 ```
+
 SwiftUI structs do not allow referencing of non-computed variables throughout the struct. Because of this, variables must either have a computed value assigned to them, or we must wrap them with some kind of wrapper, commonly `@State` or `@Binding`. 
 
 The above code snippet shows how we can define all of the variables we will need to use throughout the Emergency Contacts View.  `allContacts` is assigned the value that is returned by the `getContacts()` method. We then have 6 `@State` variables, which get updated inside the `body` variable later on. `@State` variables need an initial value, so we set the Booleans to false and the Strings to empty.
@@ -245,7 +246,52 @@ The above code snippet shows how we can define all of the variables we will need
 
 ### EmergencyContactsView body 
 
+```swift
+var body: some View {
+        List {
+            Section("Saved Contacts") {
+                ForEach(savedContacts.indices, id: \.self) {
+                    if !(savedContacts[$0] == "empty" || savedContacts[$0] == ""){
+                        let callContactArray = savedContacts[$0].components(separatedBy: " ")
+                        Text(savedContacts[$0]).onTapGesture {
+                            self.showsCallAlert = true
+                            self.callContactLabel = callContactArray[0] + " " + callContactArray[1]
+                            self.callContactNumber = callContactArray[2]
+                        }
+                    }
+                }
+            }.alert("Call \(callContactLabel) at \(callContactNumber)? [Not production ready for purposes of demonstration.]", isPresented: $showsCallAlert) {
+                Button("Call!", role: .none) {
+                    print("Calling...")
+                }
+            }
+            
+            Section("Other Contacts") {
+                ForEach(allContacts.indices, id: \.self) {
+                    let int = $0
+                    Text("\(allContacts[$0].givenName) \(allContacts[$0].familyName)").onTapGesture {
+                        self.showsSaveAlert = true
+                        self.saveContactLabel = "\(allContacts[int].givenName) \(allContacts[int].familyName)"
+                        self.saveContactToWrite = "\(allContacts[int].givenName) \(allContacts[int].familyName) \(allContacts[int].phoneNumbers[0].value.stringValue)\n"
+                    }
+                }
+            }.alert("Add \(saveContactLabel) to Saved Contacts?", isPresented: $showsSaveAlert) {
+                Button("Save", role: .none) {
+                    do {
+                        var writeArray = savedContacts
+                        writeArray.append(saveContactToWrite)
+                        let writeData = writeArray.joined(separator: "\n")
+                        try writeData.write(toFile: path.path, atomically: true, encoding: .utf8)
+                    } catch {
+                        print(error.localizedDescription)
+                    }
+                }
+            }
+        }
+    }
+```
 
+Finally, we come to the meat of the EmregencyContactsView: the `body` variable. We make a `List` view, and within the list we make two `Section`s
 
 # Discussion & Conclusion
 
