@@ -58,6 +58,27 @@ import Contacts
 
 To start coding the Emergency Helper application, you will need to import the four packages above. These are directly included with Swift and Xcode, so you don't have to worry about downloading any additional packages -- just be sure to import them at the top of your ContentView.swift file.
 
+```
+struct ContentView: View {
+    var body: some View {
+        NavigationView {
+            List {
+                NavigationLink(destination: BookView()) {
+                    FirstAidCellView()
+                }
+                NavigationLink(destination: EmergencyContactsView()) {
+                    EmergencyContactsCellView()
+                }
+                NavigationLink(destination: NearestHospitalView()) {
+                    NearestHospitalCellView()
+                }
+            }
+        }
+        .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+    }
+}
+```
+
 # Discussion & Conclusion
 
 # Helpful References
