@@ -41,3 +41,19 @@ Once you have Xcode installed, be sure to open it up and, on the screen that pop
 # Discussion & Conclusion
 
 # Helpful References
+
+* Writing to file in Swift to save Contacts - [[1](https://developer.apple.com/forums/thread/88592), [2](https://stackoverflow.com/questions/24181699/how-to-check-if-a-file-exists-in-the-documents-directory-in-swift), [3](https://stackoverflow.com/questions/40138827/filemanager-says-file-doesnt-exist-when-it-does)] 
+
+* Using CNContactStore to grab all of user's contacts - [[1](https://developer.apple.com/documentation/contacts), [2](https://stackoverflow.com/questions/33973574/fetching-all-contacts-in-ios-swift)]
+
+* Center Map on User's Current GPS Coordinates - [[1](https://codewithchris.com/swiftui/swiftui-corelocation/), [2](https://stackoverflow.com/questions/25296691/get-users-current-location-coordinates)]
+
+* And show the Map View within another View - [[1](https://www.hackingwithswift.com/quick-start/swiftui/how-to-show-a-map-view)]
+
+Also some helpful documentation and general Swift programming language tutorials:
+
+* [Apple Documentation](https://developer.apple.com/documentation/)
+
+* [Swift.org](https://www.swift.org/)
+
+* [Hacking With Swift](https://www.hackingwithswift.com/)
