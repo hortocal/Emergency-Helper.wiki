@@ -297,9 +297,19 @@ The Other Contacts `Section` works largely in the same way -- we still use a `Fo
 
 # Discussion & Conclusion
 
-The Emergency Helper application was a lot of fun to write through this semester, and gave us a great opportunity to learn more about some other Swift features. This project utilized WatchKit, MapKit, CoreLocation, Contacts, and SwiftUI to come up with a clever solution to problems that may face those who spend time outdoors -- and away from their phones.
+The Emergency Helper application was a lot of fun to write through this semester, and gave us a great opportunity to learn more about some other Swift features. This project utilized WatchKit, MapKit, CoreLocation, Contacts, and SwiftUI to come up with a clever solution to problems that may face those who spend time outdoors -- and away from their phones. 
 
+If we were to do it again in the future, we would utilize a ViewModel structure to keep the Views relatively self-contained. We aren't retrieving any asynchronous information, so it is not too complicated to keep all the logic in the view -- but it would certainly keep the code looking nicer, and it would be easier to add features in the future with this architecture of programming.
 
+We would also refrain from using MapKit with the Apple Watch and WatchKit. As stated in the tutorial, WatchKit/watchOS and MapKit are not fully interoperable in the way that iOS and MapKit are, and because of this, we were unable to make any automatic searches for and start navigating to the user's nearest hospital. There are third-party APIs that we could use in the future -- notably Google Maps -- that could give us this functionality. 
+
+## GitHub Repository
+
+All of the code that we have written for the Emergency Helper application is available [here](https://github.com/hortocal/Emergency-Helper).
+
+## Suggestions
+
+If you would like to work on making your own version of Emergency Helper, we would suggest looking at the [Helpful References](#Helpful-References) section. This section includes various Stack Overflow and Apple Developer Forums threads, as well as various tutorials for some of the features used in this application.
 
 # Helpful References
 
