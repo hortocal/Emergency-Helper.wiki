@@ -107,7 +107,31 @@ struct FirstAidCellView: View {
     }
 }
 ```
-To keep the design of our Navigation Links uniform, we created a CellView for each of the buttons. Much like the other Views that we have worked with so far, we just need to define what `Body` is. For each of our cells, this contains a `VStack` and an `HStack` that contains an Image, Text, and Spacers in between.
+To keep the design of our Navigation Links uniform, we created a CellView for each of the buttons. Much like the other Views that we have worked with so far, we just need to define what `Body` is. For each of our cells, this contains a `VStack` and an `HStack` that contains two Image Views, Text, and Spacers in between them all. Image Views can take the name of an SF Symbol from the application we downloaded earlier, and you can set whether or not it needs to be resizable (in addition to many other parameters).
+
+## Cuts & Scrapes View
+
+The Cuts & Scrapes View will help explain how each of the First Aid Booklet's steps pages work.
+
+```swift
+struct CutsView: View {
+    var body: some View {
+            TabView {
+                Text("Step 1: Wash your hands.").fontWeight(Font.Weight.bold)
+                Text("Step 2: Stop the bleeding.").fontWeight(Font.Weight.bold)
+                Text("Step 3: Clean the cut/scrape.").fontWeight(Font.Weight.bold)
+                Text("Step 4: Put antibiotic cream or petroleum jelly on (if available).").fontWeight(Font.Weight.bold)
+                Text("Step 5: Cover the cut/scrape with something clean, if necessary.").fontWeight(Font.Weight.bold)
+                Text("Step 6: If covered, change the covering daily.").fontWeight(Font.Weight.bold)
+                Text("Step 7: If the cut seems infected, seek medical attention as soon as possible.").fontWeight(Font.Weight.bold)
+                // https://www.mayoclinic.org/first-aid/first-aid-cuts/basics/art-20056711
+                Text("All information found from the Mayo Clinic. Thank you!")
+            }
+            .tabViewStyle(PageTabViewStyle())
+        }
+}
+```
+
 
 # Discussion & Conclusion
 
