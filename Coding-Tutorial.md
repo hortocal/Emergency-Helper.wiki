@@ -1,6 +1,6 @@
 # Overview
 
-`<p align="center><img width="462" alt="Screenshot 2023-04-20 at 11 22 22 PM" src="https://user-images.githubusercontent.com/77586586/233533382-7810a6d6-d3ff-419f-b9d9-7333086f9b0e.png"></p>`
+<img width="462" alt="Screenshot 2023-04-20 at 11 22 22 PM" src="https://user-images.githubusercontent.com/77586586/233533382-7810a6d6-d3ff-419f-b9d9-7333086f9b0e.png">
 
 The Emergency Helper application gives users quick access to some of their most-needed resources should they suffer a health emergency while they are outdoors. There are three main features of the Emergency Helper application.
 
