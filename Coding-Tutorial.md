@@ -39,8 +39,7 @@ Once you have Xcode installed, be sure to open it up and, on the screen that pop
 # Coding Instructions
 
 ## Necessary Imports
-
-```
+```swift
 import SwiftUI
 import MapKit
 import CoreLocation
