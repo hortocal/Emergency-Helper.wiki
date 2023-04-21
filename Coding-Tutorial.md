@@ -86,7 +86,25 @@ Each of the Views in the Emergency Helper application are SwiftUI Views, which m
 ```swift
 var body : some View
 ```
-variable. As you can see, the ContentView holds all of our Navigation Links, which comprise the main screen of the Emergency Helper application. 
+variable. As you can see, the ContentView holds all of our Navigation Links, which comprise the main screen of the Emergency Helper application. A Navigation Link draws a button-like structure on the screen and takes a `destination` parameter (of type View), as well as an optional design for the Navigation Link as well. We will explain these things below.
+
+## Navigation Cell Link View
+
+```swift
+struct FirstAidCellView: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 15) {
+            HStack(alignment: .center) {
+                Image(systemName: "text.book.closed").resizable().aspectRatio(contentMode: .fit).foregroundColor(.red)
+                Spacer()
+                Text("Open First Aid Booklet")
+                Spacer()
+                Image(systemName: "arrow.right")
+            }
+        }
+    }
+}
+```
 
 # Discussion & Conclusion
 
