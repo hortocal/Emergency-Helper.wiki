@@ -12,7 +12,9 @@ The first feature is the First Aid Booklet which contains information on a varie
 
 As an example of how the First Aid Booklet works, the above picture shows off the cuts/scrapes information. Steps to tend to the wound are laid out in a page format, where the user can simply slide left or right to get to their desired step. This allows all steps to be present within the booklet without overloading the Apple Watch's small screen with information.
 
-This booklet includes information on what to do if you have a cut, eat something bad, or break a bone. It also allows users to create and save emergency contacts within the app to use in emergency situations. The last functionality in the application is finding the nearest hospital to the users location.
+<img width="491" alt="Screenshot 2023-04-20 at 11 30 32 PM" src="https://user-images.githubusercontent.com/77586586/233534399-57862b41-3e8b-404e-a4c0-a28b04166481.png">
+
+Next is the Emergency Contacts view. This screen allows users to peruse through their Apple Watch's Contact Store to find which contacts they would like to store as Saved Contacts. When the contact is saved, they are then put into the Saved Contacts list and, when a Saved Contact is tapped, the Watch will confirm that the user wants to place a call and then start the call.
 
 # Getting Started
 
