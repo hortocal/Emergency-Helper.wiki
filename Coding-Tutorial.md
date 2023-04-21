@@ -237,7 +237,15 @@ var allContacts : [CNContact] {
 ```
 SwiftUI structs do not allow referencing of non-computed variables throughout the struct. Because of this, variables must either have a computed value assigned to them, or we must wrap them with some kind of wrapper, commonly `@State` or `@Binding`. 
 
-The above code snippet shows how we can define all of the variables we will need to use throughout the Emergency Contacts View.  
+The above code snippet shows how we can define all of the variables we will need to use throughout the Emergency Contacts View.  `allContacts` is assigned the value that is returned by the `getContacts()` method. We then have 6 `@State` variables, which get updated inside the `body` variable later on. `@State` variables need an initial value, so we set the Booleans to false and the Strings to empty.
+
+`path` is a computed variable that holds the URL to the documents directory, and a new file called `contacts.txt` where we can write new Saved Contacts to so we have access between app restarts. We first check with the FileManager object to see if the file exists; if not, we write a new one with "empty" and set `path` to that URL, or simply to the URL for the `contacts.txt` file that already exists.
+
+`savedContacts` then parses through the `contacts.txt` file to find which contacts have already been saved by creating an array of all lines in the file that are separated by newlines. We read that in and then check to see what is included in the file. If it only contains "empty", we set `savedContacts` to empty -- this prevents the EmergencyContactsView from rendering empty cells in the Saved Contacts list. Otherwise, we set `savedContacts` to the array that splitting the file by newline returns to us.
+
+### EmergencyContactsView body 
+
+
 
 # Discussion & Conclusion
 
