@@ -30,7 +30,7 @@ Finally, the Nearest Landmarks Screen utilizes the Apple Watch's GPS and Apple's
 
 <img width="642" alt="Screenshot 2023-04-20 at 11 44 59 PM" src="https://user-images.githubusercontent.com/77586586/233536039-c707dbf2-69ea-493c-beeb-f86c2c8544c4.png">
 
-
+You will firstly need access to a Mac. Assuming that you do, you will need to make sure that you have installed Xcode. You can find the [latest version at Apple's website](https://developer.apple.com/xcode/), or by searching the Mac App Store for "Xcode".
 
 # Coding Instructions
 
