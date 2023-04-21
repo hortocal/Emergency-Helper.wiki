@@ -105,6 +105,7 @@ struct FirstAidCellView: View {
     }
 }
 ```
+To keep the design of our Navigation Links uniform, we created a CellView for each of the buttons. Much like the other Views that we have worked with so far, we just need to 
 
 # Discussion & Conclusion
 
