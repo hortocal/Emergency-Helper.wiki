@@ -16,6 +16,16 @@ As an example of how the First Aid Booklet works, the above picture shows off th
 
 Next is the Emergency Contacts view. This screen allows users to peruse through their Apple Watch's Contact Store to find which contacts they would like to store as Saved Contacts. When the contact is saved, they are then put into the Saved Contacts list and, when a Saved Contact is tapped, the Watch will confirm that the user wants to place a call and then start the call.
 
+The Saved Contacts list is saved as a simple text file in the device's writeable Documents directory and is loaded upon the Emergency Contacts screen being loaded.
+
+<img width="504" alt="Screenshot 2023-04-20 at 11 37 35 PM" src="https://user-images.githubusercontent.com/77586586/233535177-7b30f6b9-99a2-4115-9c00-5bccc913154e.png">
+
+The actions of saving and calling contacts are both presented to the user as SwiftUI alerts, which allow for quick and easy interaction with the user. 
+
+<img width="464" alt="Screenshot 2023-04-20 at 11 39 54 PM" src="https://user-images.githubusercontent.com/77586586/233535449-49699e07-2d59-4db8-8305-7030e60811f9.png">
+
+Finally, the Nearest Landmarks Screen utilizes the Apple Watch's GPS and Apple's MapKit API to show the user their current location on a map. Originally, this was intended to automatically search for and display directions to and the phone number for the nearest hospital. However, some of Apple's documentation surrounding how WatchKit and MapKit interoperate is sparse, and it was found out toward the end of the project that watchOS is unable to perform actions on Maps. Thus, this screen allows the user to find their current location (in order to describe where they may be if they call emergency services), as well as find nearby landmarks that may prove useful in emergencies.
+
 # Getting Started
 
 # Coding Instructions
