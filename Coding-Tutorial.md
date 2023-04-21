@@ -40,7 +40,7 @@ Once you have Xcode installed, be sure to open it up and, on the screen that pop
 
 You will then want to create a new project. Xcode will either prompt you to create a new project, or you can go to File>New>Project... and then you will be taken to the above screen. 
 
-<img width="1468" alt="Screenshot 2023-04-21 at 1 25 49 PM" src="https://user-images.githubusercontent.com/77586586/233698081-3b5e22ab-e3b1-4ab0-a3b7-494fe4e21e57.png">
+![lakjsdf](https://user-images.githubusercontent.com/77586586/233734042-f0859cbf-f646-4095-ae2a-e281c45938ec.jpg)
 
 From there, you will be prompted to enter a Product Name and to choose some options. Emergency Helper runs as a Watch-only App, so select that option, click Next, and then Xcode will prompt you to choose the directory in which you want to store your project files. Once you click create, the project will be created, and you will be brought to Xcode's code-editing view, which looks like the screen below. 
 
