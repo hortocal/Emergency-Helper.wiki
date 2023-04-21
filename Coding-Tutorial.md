@@ -131,7 +131,7 @@ struct CutsView: View {
         }
 }
 ```
-
+The Cuts View's body variable includes a TabView, which allows us to automatically separate the various Views we put inside of it. As you can see from the code snippet above, each of the pages in the Cuts & Scrapes View is a Text View that contains one step. We want the users to be able to swipe back and forth between steps, and so we attach a modifier to the end of the TabView block that defines the style as a PageTabViewStyle() -- this draws the pages automatically for us, and then the booklet is done. The other Views in the First Aid Booklet -- Poisoning View and Broken Bones View -- follow the same pattern that is shown in the code snippet above.
 
 # Discussion & Conclusion
 
