@@ -133,6 +133,135 @@ struct CutsView: View {
 ```
 The Cuts View's body variable includes a TabView, which allows us to automatically separate the various Views we put inside of it. As you can see from the code snippet above, each of the pages in the Cuts & Scrapes View is a Text View that contains one step. We want the users to be able to swipe back and forth between steps, and so we attach a modifier to the end of the TabView block that defines the style as a PageTabViewStyle() -- this draws the pages automatically for us, and then the booklet is done. The other Views in the First Aid Booklet -- Poisoning View and Broken Bones View -- follow the same pattern that is shown in the code snippet above.
 
+## Map View
+
+```swift
+struct NearestHospitalView: View {
+    // originates to GVSU's Allendale Campus
+    @State private var region = MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: 42.96467, longitude: -85.88889), span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05))
+
+    
+    var body: some View {
+        Map(coordinateRegion: $region, showsUserLocation: true, userTrackingMode: .constant(.follow))
+            .frame(width: 400, height: 300)
+    }
+}
+```
+Swift includes a MapKit API that allows us to utilize an Apple device's GPS in coordination with Apple Maps. Because the Apple Watch is unable to fetch results through this API, our original plan of finding the nearest hospital and navigating the user to it was not possible. However, this screen can still be useful for someone who finds themselves in an emergency situation -- they can describe their location to emergency services in an effort to expedite their rescue.
+
+The `@State` variable `region` allows us to originate the map at a particular region -- in this case, we chose GVSU's Allendale Campus. This `region` variable is necessary to pass along to the `Map` constructor in the `body` variable, but since we are tracking the user's location, this will get overwritten for wherever the user currently is. The `.frame` modifier at the end of the `Map` constructor allows us to define how large the map should be, and so this MapView will sit nicely within the Apple Watch's limited screen size.
+
+## Emergency Contacts View
+
+```swift
+struct EmergencyContactsView: View {
+    
+    // thank you https://www.hackingwithswift.com/books/ios-swiftui/writing-data-to-the-documents-directory
+    func getDocumentsDirectory() -> URL {
+        do {
+            return try FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+        } catch {
+            print(error.localizedDescription)
+        }
+        return URL.init(string: "")!
+    }
+    
+    func getContacts() -> [CNContact] {
+        let contacts = CNContactStore()
+        var allContacts: [CNContact] = []
+        let keysToFetch = [CNContactGivenNameKey, CNContactFamilyNameKey, CNContactPhoneNumbersKey] as! [any CNKeyDescriptor]
+        do {
+            try allContacts = contacts.unifiedContacts(matching: NSPredicate(value: true), keysToFetch: keysToFetch)
+        } catch {
+            print("error")
+        }
+        return allContacts
+    }
+    
+    var allContacts : [CNContact] {
+        return getContacts()
+    }
+    
+    @State var showsSaveAlert = false
+    @State var showsCallAlert = false
+    @State var saveContactLabel:String = ""
+    @State var saveContactToWrite:String = ""
+    @State var callContactLabel:String = ""
+    @State var callContactNumber:String = ""
+    
+    var path : URL {
+        if !FileManager.default.fileExists(atPath: getDocumentsDirectory().appendingPathComponent("contacts").appendingPathExtension("txt").path) {
+            do {
+                try "empty".write(to: getDocumentsDirectory().appendingPathComponent("contacts").appendingPathExtension("txt"), atomically: true, encoding: .utf8)
+            } catch {
+                print(error.localizedDescription)
+            }
+        }
+        return getDocumentsDirectory().appendingPathComponent("contacts").appendingPathExtension("txt")
+    }
+    
+    var savedContacts : [String] {
+        var array : [String] = []
+        do {
+            try array = String(contentsOf: path).components(separatedBy: .newlines)
+            if array.count == 1 && array[0] == "empty" {
+                array = []
+            }
+        } catch {
+            print(error.localizedDescription)
+        }
+        return array
+    }
+    
+    var body: some View {
+        List {
+            Section("Saved Contacts") {
+                ForEach(savedContacts.indices, id: \.self) {
+                    if !(savedContacts[$0] == "empty" || savedContacts[$0] == ""){
+                        let callContactArray = savedContacts[$0].components(separatedBy: " ")
+                        Text(savedContacts[$0]).onTapGesture {
+                            self.showsCallAlert = true
+                            self.callContactLabel = callContactArray[0] + " " + callContactArray[1]
+                            self.callContactNumber = callContactArray[2]
+                        }
+                    }
+                }
+            }.alert("Call \(callContactLabel) at \(callContactNumber)? [Not production ready for purposes of demonstration.]", isPresented: $showsCallAlert) {
+                Button("Call!", role: .none) {
+                    print("Calling...")
+                }
+            }
+            
+            Section("Other Contacts") {
+                ForEach(allContacts.indices, id: \.self) {
+                    let int = $0
+                    Text("\(allContacts[$0].givenName) \(allContacts[$0].familyName)").onTapGesture {
+                        self.showsSaveAlert = true
+                        self.saveContactLabel = "\(allContacts[int].givenName) \(allContacts[int].familyName)"
+                        self.saveContactToWrite = "\(allContacts[int].givenName) \(allContacts[int].familyName) \(allContacts[int].phoneNumbers[0].value.stringValue)\n"
+                    }
+                }
+            }.alert("Add \(saveContactLabel) to Saved Contacts?", isPresented: $showsSaveAlert) {
+                Button("Save", role: .none) {
+                    do {
+                        var writeArray = savedContacts
+                        writeArray.append(saveContactToWrite)
+                        let writeData = writeArray.joined(separator: "\n")
+                        try writeData.write(toFile: path.path, atomically: true, encoding: .utf8)
+                    } catch {
+                        print(error.localizedDescription)
+                    }
+                }
+                
+            }
+        }
+        
+    }
+}
+```
+
+The Emergency Contacts View is the most complicated of all the Views in the Emergency Helper application, so we will cover it last.
+
 # Discussion & Conclusion
 
 # Helpful References
