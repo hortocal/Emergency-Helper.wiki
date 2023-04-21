@@ -157,6 +157,80 @@ The `@State` variable `region` allows us to originate the map at a particular re
 
 The Emergency Contacts View is the most complicated of all the Views in the Emergency Helper application, so we will cover it last. Keep in mind that all code snippets shown in this section will be written within a SwiftUI struct, so start by adding this to the ContentView.swift file:
 
+```swift
+struct EmergencyContactsView: View {
+
+}
+```
+
+There will be some errors, but we will continue adding things to this View step-by-step and they will eventually go away.
+
+### Grabbing the writeable Documents Directory URL
+
+```swift
+func getDocumentsDirectory() -> URL {
+        do {
+            return try FileManager.default.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+        } catch {
+            print(error.localizedDescription)
+        }
+        return URL.init(string: "")!
+    }
+```
+
+Unlike other programming languages, Swift does not allow the programmer to write to files within the project directory (this is known as a Bundle, and files within it are read-only). As such, we must first grab the URL for the writeable Documents Directory so that we are able to write to a file and keep Saved Contacts persistent through app launches. The above code snippet simply returns the URL given to us by the FileManager object, which searches for the user's documents. We will use this later.
+
+```swift
+func getContacts() -> [CNContact] {
+        let contacts = CNContactStore()
+        var allContacts: [CNContact] = []
+        let keysToFetch = [CNContactGivenNameKey, CNContactFamilyNameKey, CNContactPhoneNumbersKey] as! [any CNKeyDescriptor]
+        do {
+            try allContacts = contacts.unifiedContacts(matching: NSPredicate(value: true), keysToFetch: keysToFetch)
+        } catch {
+            print("error")
+        }
+        return allContacts
+    }
+```
+The `getContacts()` function returns an array of all of the user's contacts. In Swift, contacts are stored as CNContacts and allows us to extract all of a contact's information. We initialize a CNContactStore() object and an empty array of type CNContact, and then make a `keysToFetch` variable to let the CNContactStore object know which pieces of information we're interested in -- in this case, being the first and last names and the contact's phone number. The function closes by returning either an empty array if the user has no contacts (sad) or an array that contains all contacts.
+
+```swift
+var allContacts : [CNContact] {
+        return getContacts()
+    }
+    
+    @State var showsSaveAlert = false
+    @State var showsCallAlert = false
+    @State var saveContactLabel:String = ""
+    @State var saveContactToWrite:String = ""
+    @State var callContactLabel:String = ""
+    @State var callContactNumber:String = ""
+    
+    var path : URL {
+        if !FileManager.default.fileExists(atPath: getDocumentsDirectory().appendingPathComponent("contacts").appendingPathExtension("txt").path) {
+            do {
+                try "empty".write(to: getDocumentsDirectory().appendingPathComponent("contacts").appendingPathExtension("txt"), atomically: true, encoding: .utf8)
+            } catch {
+                print(error.localizedDescription)
+            }
+        }
+        return getDocumentsDirectory().appendingPathComponent("contacts").appendingPathExtension("txt")
+    }
+    
+    var savedContacts : [String] {
+        var array : [String] = []
+        do {
+            try array = String(contentsOf: path).components(separatedBy: .newlines)
+            if array.count == 1 && array[0] == "empty" {
+                array = []
+            }
+        } catch {
+            print(error.localizedDescription)
+        }
+        return array
+    }
+```
 
 
 # Discussion & Conclusion
