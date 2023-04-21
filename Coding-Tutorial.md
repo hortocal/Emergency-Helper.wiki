@@ -41,8 +41,11 @@ Once you have Xcode installed, be sure to open it up and, on the screen that pop
 ## Necessary Imports
 
 `import SwiftUI
+
 import MapKit
+
 import CoreLocation
+
 import Contacts`
 
 To start coding the Emergency Helper application, you will need to import the four packages above. These are directly included with Swift and Xcode, so you don't have to worry about downloading any additional packages -- just be sure to import them at the top of your ContentView.swift file.
