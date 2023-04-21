@@ -46,6 +46,8 @@ From there, you will be prompted to enter a Product Name and to choose some opti
 
 <img width="1860" alt="Screenshot 2023-04-21 at 1 27 37 PM" src="https://user-images.githubusercontent.com/77586586/233698415-7bd07ccd-c806-4375-969c-91329284c99a.png">
 
+You will also want to download the [SF Symbols](https://developer.apple.com/sf-symbols/) application, which gives you access to Apple's system icons.
+
 # Coding Instructions
 
 ## Necessary Imports
@@ -105,7 +107,7 @@ struct FirstAidCellView: View {
     }
 }
 ```
-To keep the design of our Navigation Links uniform, we created a CellView for each of the buttons. Much like the other Views that we have worked with so far, we just need to 
+To keep the design of our Navigation Links uniform, we created a CellView for each of the buttons. Much like the other Views that we have worked with so far, we just need to define what `Body` is. For each of our cells, this contains a `VStack` and an `HStack` that contains an Image, Text, and Spacers in between.
 
 # Discussion & Conclusion
 
