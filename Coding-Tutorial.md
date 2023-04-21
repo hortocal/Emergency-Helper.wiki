@@ -58,6 +58,8 @@ import Contacts
 
 To start coding the Emergency Helper application, you will need to import the four packages above. These are directly included with Swift and Xcode, so you don't have to worry about downloading any additional packages -- just be sure to import them at the top of your ContentView.swift file.
 
+## Explanation of SwiftUI View Structs
+
 ```swift
 struct ContentView: View {
     var body: some View {
@@ -79,7 +81,12 @@ struct ContentView: View {
 }
 ```
 
+Each of the Views in the Emergency Helper application are SwiftUI Views, which means that they are Structs of type View. The only requirement for each of these Views to conform to View is the 
 
+```swift
+var body : some View
+```
+variable. As you can see, the ContentView holds all of our Navigation Links, which comprise the main screen of the Emergency Helper application. 
 
 # Discussion & Conclusion
 
