@@ -180,6 +180,8 @@ func getDocumentsDirectory() -> URL {
 
 Unlike other programming languages, Swift does not allow the programmer to write to files within the project directory (this is known as a Bundle, and files within it are read-only). As such, we must first grab the URL for the writeable Documents Directory so that we are able to write to a file and keep Saved Contacts persistent through app launches. The above code snippet simply returns the URL given to us by the FileManager object, which searches for the user's documents. We will use this later.
 
+### Grabbing all of a user's contacts
+
 ```swift
 func getContacts() -> [CNContact] {
         let contacts = CNContactStore()
@@ -194,6 +196,8 @@ func getContacts() -> [CNContact] {
     }
 ```
 The `getContacts()` function returns an array of all of the user's contacts. In Swift, contacts are stored as CNContacts and allows us to extract all of a contact's information. We initialize a CNContactStore() object and an empty array of type CNContact, and then make a `keysToFetch` variable to let the CNContactStore object know which pieces of information we're interested in -- in this case, being the first and last names and the contact's phone number. The function closes by returning either an empty array if the user has no contacts (sad) or an array that contains all contacts.
+
+### Variables
 
 ```swift
 var allContacts : [CNContact] {
@@ -231,7 +235,9 @@ var allContacts : [CNContact] {
         return array
     }
 ```
+SwiftUI structs do not allow referencing of non-computed variables throughout the struct. Because of this, variables must either have a computed value assigned to them, or we must wrap them with some kind of wrapper, commonly `@State` or `@Binding`. 
 
+The above code snippet shows how we can define all of the variables we will need to use throughout the Emergency Contacts View.  
 
 # Discussion & Conclusion
 
